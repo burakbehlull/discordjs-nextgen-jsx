@@ -1,10 +1,19 @@
-import { Channel, Interaction, Message, type App, type AppPlugin } from 'discordjs-nextgen';
+import {
+  Channel,
+  FileLoader,
+  Interaction,
+  Message,
+  type App,
+  type AppPlugin,
+} from 'discordjs-nextgen';
 import { APP_SYMBOL, type JSXAppState } from '../types.js';
 import { serializeModalPayload, transformMessageLikeOptions } from '../serializer.js';
+import { jsxFileTransform } from '../loader.js';
 
 type AsyncMethod = (...args: any[]) => Promise<any>;
 
 let patched = false;
+let loaderTransformRegistered = false;
 
 function patchMethod(target: Record<string, any>, methodName: string, transform: (self: any, input: unknown) => unknown) {
   const original = target[methodName] as AsyncMethod | undefined;
@@ -69,6 +78,12 @@ function installPrototypePatches() {
   );
 }
 
+function installFileLoaderTransform(): void {
+  if (loaderTransformRegistered) return;
+  loaderTransformRegistered = true;
+  FileLoader.registerTransform(jsxFileTransform);
+}
+
 function createState(app: App): JSXAppState {
   return {
     app,
@@ -84,6 +99,7 @@ export class JSXPlugin implements AppPlugin {
 
   setup(app: App): void {
     installPrototypePatches();
+    installFileLoaderTransform();
 
     const state = createState(app);
     (app as any)[APP_SYMBOL] = state;
