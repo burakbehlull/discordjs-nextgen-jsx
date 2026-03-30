@@ -1,1 +1,1 @@
-{"version":3,"file":"JSXPlugin.d.ts","sourceRoot":"","sources":["../../../src/plugin/JSXPlugin.ts"],"names":[],"mappings":"AAAA,OAAO,EAAiC,KAAK,GAAG,EAAE,KAAK,SAAS,EAAE,MAAM,mBAAmB,CAAC;AAiF5F,qBAAa,SAAU,YAAW,SAAS;IACzC,IAAI,SAA2B;IAE/B,KAAK,CAAC,GAAG,EAAE,GAAG,GAAG,IAAI;CAmDtB"}
+{"version":3,"file":"JSXPlugin.d.ts","sourceRoot":"","sources":["../../../src/plugin/JSXPlugin.ts"],"names":[],"mappings":"AAAA,OAAO,EAIL,KAAK,GAAG,EACR,KAAK,SAAS,EACf,MAAM,mBAAmB,CAAC;AA6F3B,qBAAa,SAAU,YAAW,SAAS;IACzC,IAAI,SAA2B;IAE/B,KAAK,CAAC,GAAG,EAAE,GAAG,GAAG,IAAI;CAoDtB"}

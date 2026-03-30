@@ -1,20 +1,28 @@
 import fs from 'fs';
 import path from 'path';
 import ts from 'typescript';
-import type { FileLoadTransform } from 'discordjs-nextgen';
 
-const OUTPUT_SUFFIX = '.__nextgen_jsx__.mjs';
+export type JSXFileTransform = (
+  filePath: string,
+) => Promise<string | null | undefined> | string | null | undefined;
 
 function isJsxSourceFile(filePath: string): boolean {
   return filePath.endsWith('.jsx') || filePath.endsWith('.tsx');
 }
 
 function getOutputPath(filePath: string): string {
-  const extension = path.extname(filePath);
-  return filePath.slice(0, -extension.length) + OUTPUT_SUFFIX;
+  const cwd = process.cwd();
+  const relativePath = path.relative(cwd, filePath);
+  const parsed = path.parse(relativePath);
+
+  const relativeDir = parsed.dir.startsWith('src')
+    ? parsed.dir.slice('src'.length).replace(/^[/\\]/, '')
+    : parsed.dir;
+
+  return path.join(cwd, 'dist', relativeDir, `${parsed.name}.js`);
 }
 
-export const jsxFileTransform: FileLoadTransform = async (filePath) => {
+export const jsxFileTransform: JSXFileTransform = async (filePath: string) => {
   if (!isJsxSourceFile(filePath)) {
     return null;
   }
@@ -35,6 +43,7 @@ export const jsxFileTransform: FileLoadTransform = async (filePath) => {
   });
 
   const outputPath = getOutputPath(filePath);
+  await fs.promises.mkdir(path.dirname(outputPath), { recursive: true });
   await fs.promises.writeFile(outputPath, result.outputText, 'utf8');
   return outputPath;
 };

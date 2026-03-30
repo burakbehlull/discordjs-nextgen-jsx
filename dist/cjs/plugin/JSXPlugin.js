@@ -4,7 +4,9 @@ exports.JSXPlugin = void 0;
 const discordjs_nextgen_1 = require("discordjs-nextgen");
 const types_js_1 = require("../types.js");
 const serializer_js_1 = require("../serializer.js");
+const loader_js_1 = require("../loader.js");
 let patched = false;
+let loaderTransformRegistered = false;
 function patchMethod(target, methodName, transform) {
     const original = target[methodName];
     if (!original || original.__nextgenJsxPatched)
@@ -48,6 +50,15 @@ function installPrototypePatches() {
     patchMethod(discordjs_nextgen_1.Message.prototype, 'edit', (self, input) => (0, serializer_js_1.transformMessageLikeOptions)(input, self[types_js_1.APP_SYMBOL]));
     patchMethod(discordjs_nextgen_1.Channel.prototype, 'send', (self, input) => (0, serializer_js_1.transformMessageLikeOptions)(input, self[types_js_1.APP_SYMBOL]));
 }
+function installFileLoaderTransform(app) {
+    if (loaderTransformRegistered)
+        return;
+    loaderTransformRegistered = true;
+    const candidate = app.constructor?.FileLoader ?? globalThis.__nextgenFileLoader;
+    if (candidate && typeof candidate.registerTransform === 'function') {
+        candidate.registerTransform(loader_js_1.jsxFileTransform);
+    }
+}
 function createState(app) {
     return {
         app,
@@ -63,6 +74,7 @@ class JSXPlugin {
     }
     setup(app) {
         installPrototypePatches();
+        installFileLoaderTransform(app);
         const state = createState(app);
         app[types_js_1.APP_SYMBOL] = state;
         app.on('messageCreate', (message) => {

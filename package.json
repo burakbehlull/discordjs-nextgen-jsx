@@ -1,6 +1,6 @@
 {
   "name": "discordjs-nextgen-jsx",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Native JSX runtime and plugin for discordjs-nextgen",
   "license": "MIT",
   "homepage": "https://discordjs-nextgen.vercel.app",

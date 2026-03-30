@@ -1,6 +1,5 @@
 import {
   Channel,
-  FileLoader,
   Interaction,
   Message,
   type App,
@@ -78,10 +77,14 @@ function installPrototypePatches() {
   );
 }
 
-function installFileLoaderTransform(): void {
+function installFileLoaderTransform(app: App): void {
   if (loaderTransformRegistered) return;
   loaderTransformRegistered = true;
-  FileLoader.registerTransform(jsxFileTransform);
+
+  const candidate = (app as any).constructor?.FileLoader ?? (globalThis as any).__nextgenFileLoader;
+  if (candidate && typeof candidate.registerTransform === 'function') {
+    candidate.registerTransform(jsxFileTransform);
+  }
 }
 
 function createState(app: App): JSXAppState {
@@ -99,7 +102,7 @@ export class JSXPlugin implements AppPlugin {
 
   setup(app: App): void {
     installPrototypePatches();
-    installFileLoaderTransform();
+    installFileLoaderTransform(app);
 
     const state = createState(app);
     (app as any)[APP_SYMBOL] = state;
