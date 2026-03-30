@@ -1,0 +1,21 @@
+import type { ActionRowProps, ButtonProps, ContainerProps, FileProps, LabelProps, MediaGalleryItemProps, MediaGalleryProps, ModalProps, PollAnswerProps, PollProps, PollQuestionProps, SectionProps, SeparatorProps, StringSelectMenuOptionProps, StringSelectMenuProps, TextDisplayProps, TextInputProps, ThumbnailProps } from './types.js';
+export declare function ActionRow(props: ActionRowProps): import("./types.js").JSXElement<ActionRowProps>;
+export declare function Button(props: ButtonProps): import("./types.js").JSXElement<ButtonProps>;
+export declare function StringSelectMenu(props: StringSelectMenuProps): import("./types.js").JSXElement<StringSelectMenuProps>;
+export declare function StringSelectMenuOption(props: StringSelectMenuOptionProps): import("./types.js").JSXElement<StringSelectMenuOptionProps>;
+export declare function Modal(props: ModalProps): import("./types.js").JSXElement<ModalProps>;
+export declare function ShortInput(props: TextInputProps): import("./types.js").JSXElement<TextInputProps>;
+export declare function ParagraphInput(props: TextInputProps): import("./types.js").JSXElement<TextInputProps>;
+export declare function Poll(props: PollProps): import("./types.js").JSXElement<PollProps>;
+export declare function PollQuestion(props: PollQuestionProps): import("./types.js").JSXElement<PollQuestionProps>;
+export declare function PollAnswer(props: PollAnswerProps): import("./types.js").JSXElement<PollAnswerProps>;
+export declare function TextDisplay(props: TextDisplayProps): import("./types.js").JSXElement<TextDisplayProps>;
+export declare function Container(props: ContainerProps): import("./types.js").JSXElement<ContainerProps>;
+export declare function MediaGallery(props: MediaGalleryProps): import("./types.js").JSXElement<MediaGalleryProps>;
+export declare function MediaGalleryItem(props: MediaGalleryItemProps): import("./types.js").JSXElement<MediaGalleryItemProps>;
+export declare function Separator(props: SeparatorProps): import("./types.js").JSXElement<SeparatorProps>;
+export declare function Section(props: SectionProps): import("./types.js").JSXElement<SectionProps>;
+export declare function Thumbnail(props: ThumbnailProps): import("./types.js").JSXElement<ThumbnailProps>;
+export declare function File(props: FileProps): import("./types.js").JSXElement<FileProps>;
+export declare function Label(props: LabelProps): import("./types.js").JSXElement<LabelProps>;
+//# sourceMappingURL=components.d.ts.map
