@@ -56,4 +56,37 @@ export function File(props) {
 export function Label(props) {
     return createElement('Label', props);
 }
+export function Embed(props) {
+    return createElement('Embed', props);
+}
+export function Author(props) {
+    return createElement('Author', props);
+}
+export function Title(props) {
+    return createElement('Title', props);
+}
+export function Description(props) {
+    return createElement('Description', props);
+}
+export function Footer(props) {
+    return createElement('Footer', props);
+}
+export function Field(props) {
+    return createElement('Field', props);
+}
+export function Fields(props) {
+    return createElement('Fields', props);
+}
+export function FieldText(props) {
+    return createElement('FieldText', props);
+}
+export function Image(props) {
+    return createElement('Image', props);
+}
+export function Timestamp(props) {
+    return createElement('Timestamp', props);
+}
+export function Color(props) {
+    return createElement('Color', props);
+}
 //# sourceMappingURL=components.js.map

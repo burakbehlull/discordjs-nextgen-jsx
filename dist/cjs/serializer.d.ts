@@ -1,6 +1,7 @@
 import type { App, Interaction } from 'discordjs-nextgen';
 import { type JSXAppState } from './types.js';
 type SerializedComponent = Record<string, unknown>;
+export declare function serializeEmbedsPayload(input: unknown): unknown;
 export declare function serializeMessageComponents(input: unknown, state?: JSXAppState): {
     components: SerializedComponent[];
     usesV2: boolean;

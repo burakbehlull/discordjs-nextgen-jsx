@@ -3,6 +3,17 @@ import type {
   ActionRowProps,
   ButtonProps,
   ContainerProps,
+  EmbedAuthorProps,
+  EmbedColorProps,
+  EmbedDescriptionProps,
+  EmbedFieldProps,
+  EmbedFieldTextProps,
+  EmbedFieldsProps,
+  EmbedFooterProps,
+  EmbedImageProps,
+  EmbedProps,
+  EmbedTimestampProps,
+  EmbedTitleProps,
   FileProps,
   LabelProps,
   MediaGalleryItemProps,
@@ -94,4 +105,48 @@ export function File(props: FileProps) {
 
 export function Label(props: LabelProps) {
   return createElement<LabelProps>('Label', props);
+}
+
+export function Embed(props: EmbedProps) {
+  return createElement<EmbedProps>('Embed', props);
+}
+
+export function Author(props: EmbedAuthorProps) {
+  return createElement<EmbedAuthorProps>('Author', props);
+}
+
+export function Title(props: EmbedTitleProps) {
+  return createElement<EmbedTitleProps>('Title', props);
+}
+
+export function Description(props: EmbedDescriptionProps) {
+  return createElement<EmbedDescriptionProps>('Description', props);
+}
+
+export function Footer(props: EmbedFooterProps) {
+  return createElement<EmbedFooterProps>('Footer', props);
+}
+
+export function Field(props: EmbedFieldProps) {
+  return createElement<EmbedFieldProps>('Field', props);
+}
+
+export function Fields(props: EmbedFieldsProps) {
+  return createElement<EmbedFieldsProps>('Fields', props);
+}
+
+export function FieldText(props: EmbedFieldTextProps) {
+  return createElement<EmbedFieldTextProps>('FieldText', props);
+}
+
+export function Image(props: EmbedImageProps) {
+  return createElement<EmbedImageProps>('Image', props);
+}
+
+export function Timestamp(props: EmbedTimestampProps) {
+  return createElement<EmbedTimestampProps>('Timestamp', props);
+}
+
+export function Color(props: EmbedColorProps) {
+  return createElement<EmbedColorProps>('Color', props);
 }

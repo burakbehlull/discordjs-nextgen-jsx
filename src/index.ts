@@ -2,9 +2,18 @@ export { JSXPlugin } from './plugin/JSXPlugin.js';
 
 export {
   ActionRow,
+  Author,
   Button,
+  Color,
   Container,
+  Description,
+  Embed,
+  Field,
+  FieldText,
+  Fields,
   File,
+  Footer,
+  Image,
   Label,
   MediaGallery,
   MediaGalleryItem,
@@ -18,8 +27,10 @@ export {
   ShortInput,
   StringSelectMenu,
   StringSelectMenuOption,
+  Timestamp,
   TextDisplay,
   Thumbnail,
+  Title,
 } from './components.js';
 
 export { Fragment } from './jsx-runtime.js';

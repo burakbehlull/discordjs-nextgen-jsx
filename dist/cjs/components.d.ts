@@ -1,4 +1,4 @@
-import type { ActionRowProps, ButtonProps, ContainerProps, FileProps, LabelProps, MediaGalleryItemProps, MediaGalleryProps, ModalProps, PollAnswerProps, PollProps, PollQuestionProps, SectionProps, SeparatorProps, StringSelectMenuOptionProps, StringSelectMenuProps, TextDisplayProps, TextInputProps, ThumbnailProps } from './types.js';
+import type { ActionRowProps, ButtonProps, ContainerProps, EmbedAuthorProps, EmbedColorProps, EmbedDescriptionProps, EmbedFieldProps, EmbedFieldTextProps, EmbedFieldsProps, EmbedFooterProps, EmbedImageProps, EmbedProps, EmbedTimestampProps, EmbedTitleProps, FileProps, LabelProps, MediaGalleryItemProps, MediaGalleryProps, ModalProps, PollAnswerProps, PollProps, PollQuestionProps, SectionProps, SeparatorProps, StringSelectMenuOptionProps, StringSelectMenuProps, TextDisplayProps, TextInputProps, ThumbnailProps } from './types.js';
 export declare function ActionRow(props: ActionRowProps): import("./types.js").JSXElement<ActionRowProps>;
 export declare function Button(props: ButtonProps): import("./types.js").JSXElement<ButtonProps>;
 export declare function StringSelectMenu(props: StringSelectMenuProps): import("./types.js").JSXElement<StringSelectMenuProps>;
@@ -18,4 +18,15 @@ export declare function Section(props: SectionProps): import("./types.js").JSXEl
 export declare function Thumbnail(props: ThumbnailProps): import("./types.js").JSXElement<ThumbnailProps>;
 export declare function File(props: FileProps): import("./types.js").JSXElement<FileProps>;
 export declare function Label(props: LabelProps): import("./types.js").JSXElement<LabelProps>;
+export declare function Embed(props: EmbedProps): import("./types.js").JSXElement<EmbedProps>;
+export declare function Author(props: EmbedAuthorProps): import("./types.js").JSXElement<EmbedAuthorProps>;
+export declare function Title(props: EmbedTitleProps): import("./types.js").JSXElement<EmbedTitleProps>;
+export declare function Description(props: EmbedDescriptionProps): import("./types.js").JSXElement<EmbedDescriptionProps>;
+export declare function Footer(props: EmbedFooterProps): import("./types.js").JSXElement<EmbedFooterProps>;
+export declare function Field(props: EmbedFieldProps): import("./types.js").JSXElement<EmbedFieldProps>;
+export declare function Fields(props: EmbedFieldsProps): import("./types.js").JSXElement<EmbedFieldsProps>;
+export declare function FieldText(props: EmbedFieldTextProps): import("./types.js").JSXElement<EmbedFieldTextProps>;
+export declare function Image(props: EmbedImageProps): import("./types.js").JSXElement<EmbedImageProps>;
+export declare function Timestamp(props: EmbedTimestampProps): import("./types.js").JSXElement<EmbedTimestampProps>;
+export declare function Color(props: EmbedColorProps): import("./types.js").JSXElement<EmbedColorProps>;
 //# sourceMappingURL=components.d.ts.map

@@ -286,6 +286,231 @@ function serializeContainer(element: JSXElement, state?: JSXAppState): Serialize
   };
 }
 
+function textPropOrChildren(props: Record<string, unknown>, ...keys: string[]): string {
+  for (const key of keys) {
+    const value = props[key];
+    if (typeof value === 'string' || typeof value === 'number') {
+      return String(value);
+    }
+  }
+
+  return textFromChildren(props.children as JSXChild);
+}
+
+function resolveEmbedColor(input: unknown): number | undefined {
+  if (typeof input === 'number' && Number.isFinite(input)) {
+    return input;
+  }
+
+  if (typeof input === 'string') {
+    const normalized = input.trim();
+    if (!normalized) return undefined;
+
+    if (/^#?[0-9a-f]{6}$/i.test(normalized)) {
+      return parseInt(normalized.replace('#', ''), 16);
+    }
+
+    if (/^0x[0-9a-f]+$/i.test(normalized)) {
+      return Number(normalized);
+    }
+
+    const parsed = Number(normalized);
+    if (Number.isFinite(parsed)) {
+      return parsed;
+    }
+  }
+
+  return undefined;
+}
+
+function randomEmbedColor(): number {
+  return Math.floor(Math.random() * 0xffffff) + 1;
+}
+
+function ensureEmbedFields(embed: Record<string, unknown>): Record<string, unknown>[] {
+  const fields = (embed.fields as Record<string, unknown>[] | undefined) ?? [];
+  embed.fields = fields;
+  return fields;
+}
+
+function serializeEmbedTimestamp(timestamp: unknown): string | undefined {
+  if (timestamp === undefined || timestamp === null || timestamp === false) return undefined;
+  if (timestamp === true) return new Date().toISOString();
+  if (timestamp instanceof Date) return timestamp.toISOString();
+  if (typeof timestamp === 'number') return new Date(timestamp).toISOString();
+  if (typeof timestamp === 'string') {
+    const parsed = new Date(timestamp);
+    return Number.isNaN(parsed.getTime()) ? timestamp : parsed.toISOString();
+  }
+  return undefined;
+}
+
+function pushEmbedField(embed: Record<string, unknown>, field: Record<string, unknown>): void {
+  ensureEmbedFields(embed).push(
+    Object.fromEntries(
+      Object.entries(field).filter(([, value]) => value !== undefined),
+    ),
+  );
+}
+
+function serializeEmbedFieldsGroup(embed: Record<string, unknown>, input: JSXChild): void {
+  for (const child of normalizeChildren(input)) {
+    if (!isJSXElement(child)) {
+      continue;
+    }
+
+    if (child.type === JSX_FRAGMENT_TYPE || child.type === 'Fields') {
+      serializeEmbedFieldsGroup(embed, (child.props as any).children);
+      continue;
+    }
+
+    if (child.type === 'FieldText') {
+      const childProps = child.props as any;
+      pushEmbedField(embed, {
+        name: textFromChildren(childProps.children),
+        value: childProps.value,
+        inline: childProps.inline,
+      });
+      continue;
+    }
+
+    if (child.type === 'Field') {
+      const childProps = child.props as any;
+      pushEmbedField(embed, {
+        name: textPropOrChildren(childProps, 'name'),
+        value: textPropOrChildren(childProps, 'value'),
+        inline: childProps.inline,
+      });
+      continue;
+    }
+
+    throw new Error(`Fields içinde desteklenmeyen JSX embed bileşeni: ${String(child.type)}`);
+  }
+}
+
+function applyEmbedChild(embed: Record<string, unknown>, child: JSXChild): void {
+  if (!isJSXElement(child)) {
+    return;
+  }
+
+  if (child.type === JSX_FRAGMENT_TYPE) {
+    for (const nestedChild of normalizeChildren((child.props as any).children)) {
+      applyEmbedChild(embed, nestedChild);
+    }
+    return;
+  }
+
+  const childProps = child.props as any;
+  switch (child.type) {
+    case 'Color': {
+      const explicitColor = resolveEmbedColor(childProps.value ?? textFromChildren(childProps.children));
+      embed.color = explicitColor ?? (childProps.random ? randomEmbedColor() : embed.color);
+      break;
+    }
+    case 'Author':
+      embed.author = {
+        name: textPropOrChildren(childProps, 'name'),
+        icon_url: childProps.iconUrl,
+        url: childProps.url,
+      };
+      break;
+    case 'Title':
+      embed.title = textPropOrChildren(childProps, 'text');
+      if (childProps.url && embed.url === undefined) {
+        embed.url = childProps.url;
+      }
+      break;
+    case 'Description':
+      embed.description = textPropOrChildren(childProps, 'text');
+      break;
+    case 'Footer':
+      embed.footer = {
+        text: textPropOrChildren(childProps, 'text'),
+        icon_url: childProps.iconUrl,
+      };
+      break;
+    case 'Field': {
+      pushEmbedField(embed, {
+        name: textPropOrChildren(childProps, 'name'),
+        value: textPropOrChildren(childProps, 'value'),
+        inline: childProps.inline,
+      });
+      break;
+    }
+    case 'Fields':
+      serializeEmbedFieldsGroup(embed, childProps.children);
+      break;
+    case 'FieldText':
+      pushEmbedField(embed, {
+        name: textFromChildren(childProps.children),
+        value: childProps.value,
+        inline: childProps.inline,
+      });
+      break;
+    case 'Image':
+      embed.image = {
+        url: childProps.url,
+      };
+      break;
+    case 'Timestamp':
+      embed.timestamp = serializeEmbedTimestamp(childProps.value ?? true);
+      break;
+    case 'Thumbnail':
+      embed.thumbnail = {
+        url: childProps.url,
+      };
+      break;
+    default:
+      throw new Error(`Desteklenmeyen JSX embed bileşeni: ${String(child.type)}`);
+  }
+}
+
+function serializeEmbed(element: JSXElement): Record<string, unknown> {
+  const props = element.props as any;
+  const embed: Record<string, unknown> = {
+    color: resolveEmbedColor(props.color),
+    url: props.url,
+    timestamp: serializeEmbedTimestamp(props.timestamp),
+  };
+
+  for (const child of normalizeChildren(props.children)) {
+    applyEmbedChild(embed, child);
+  }
+
+  return Object.fromEntries(
+    Object.entries(embed).filter(([, value]) => value !== undefined),
+  );
+}
+
+export function serializeEmbedsPayload(input: unknown): unknown {
+  const embeds: Record<string, unknown>[] = [];
+
+  for (const child of normalizeChildren(input as JSXChild)) {
+    if (!isJSXElement(child)) {
+      if (child && typeof child === 'object') {
+        embeds.push(child as Record<string, unknown>);
+      }
+      continue;
+    }
+
+    if (child.type === JSX_FRAGMENT_TYPE) {
+      const nested = serializeEmbedsPayload((child.props as any).children);
+      if (Array.isArray(nested)) {
+        embeds.push(...nested);
+      }
+      continue;
+    }
+
+    if (child.type !== 'Embed') {
+      throw new Error(`Embeds içinde sadece Embed bileşeni destekleniyor. Alınan: ${String(child.type)}`);
+    }
+
+    embeds.push(serializeEmbed(child));
+  }
+
+  return embeds;
+}
+
 export function serializeMessageComponents(input: unknown, state?: JSXAppState): { components: SerializedComponent[]; usesV2: boolean } {
   const components: SerializedComponent[] = [];
   let usesV2 = false;
@@ -528,6 +753,10 @@ export function transformMessageLikeOptions(options: unknown, app?: App): unknow
 
   if (nextOptions.poll !== undefined) {
     nextOptions.poll = serializePollPayload(nextOptions.poll);
+  }
+
+  if (nextOptions.embeds !== undefined) {
+    nextOptions.embeds = serializeEmbedsPayload(nextOptions.embeds);
   }
 
   return nextOptions;

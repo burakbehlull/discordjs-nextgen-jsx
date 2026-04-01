@@ -1,12 +1,12 @@
 {
   "name": "discordjs-nextgen-jsx",
-  "version": "0.1.3",
+  "version": "1.0.0",
   "description": "Native JSX runtime and plugin for discordjs-nextgen",
   "license": "MIT",
-  "homepage": "https://discordjs-nextgen.vercel.app",
+  "homepage": "https://discordjs-nextgen.vercel.app/docs/jsx",
   "repository": {
     "type": "git",
-    "url": "https://github.com/burakbehlull/discordjs-nextgen.git",
+    "url": "https://github.com/burakbehlull/discordjs-nextgen-jsx",
     "directory": "nextgen-jsx"
   },
   "main": "./dist/cjs/index.js",
@@ -46,7 +46,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "lang"
   ],
   "scripts": {
     "build": "npm run build:cjs && npm run build:esm",

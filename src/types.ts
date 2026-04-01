@@ -160,9 +160,72 @@ export interface LabelProps {
   description?: string;
 }
 
+export interface EmbedProps {
+  children?: JSXChild;
+  color?: number;
+  url?: string;
+  timestamp?: string | number | Date | boolean;
+}
+
+export interface EmbedAuthorProps {
+  children?: JSXChild;
+  name?: string;
+  iconUrl?: string;
+  url?: string;
+}
+
+export interface EmbedTitleProps {
+  children?: JSXChild;
+  text?: string;
+  url?: string;
+}
+
+export interface EmbedDescriptionProps {
+  children?: JSXChild;
+  text?: string;
+}
+
+export interface EmbedFooterProps {
+  children?: JSXChild;
+  text?: string;
+  iconUrl?: string;
+}
+
+export interface EmbedFieldProps {
+  children?: JSXChild;
+  name?: string;
+  value?: string;
+  inline?: boolean;
+}
+
+export interface EmbedFieldsProps {
+  children?: JSXChild;
+}
+
+export interface EmbedFieldTextProps {
+  children?: JSXChild;
+  value: string;
+  inline?: boolean;
+}
+
+export interface EmbedImageProps {
+  url: string;
+}
+
+export interface EmbedTimestampProps {
+  value?: string | number | Date | boolean;
+}
+
+export interface EmbedColorProps {
+  children?: JSXChild;
+  value?: number | string;
+  random?: boolean;
+}
+
 export interface JSXMessageLikeOptions {
   content?: string;
   components?: unknown;
+  embeds?: unknown;
   flags?: number;
   poll?: unknown;
   [key: string]: unknown;

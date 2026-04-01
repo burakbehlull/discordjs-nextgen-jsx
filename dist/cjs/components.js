@@ -19,6 +19,17 @@ exports.Section = Section;
 exports.Thumbnail = Thumbnail;
 exports.File = File;
 exports.Label = Label;
+exports.Embed = Embed;
+exports.Author = Author;
+exports.Title = Title;
+exports.Description = Description;
+exports.Footer = Footer;
+exports.Field = Field;
+exports.Fields = Fields;
+exports.FieldText = FieldText;
+exports.Image = Image;
+exports.Timestamp = Timestamp;
+exports.Color = Color;
 const element_js_1 = require("./element.js");
 function ActionRow(props) {
     return (0, element_js_1.createElement)('ActionRow', props);
@@ -76,5 +87,38 @@ function File(props) {
 }
 function Label(props) {
     return (0, element_js_1.createElement)('Label', props);
+}
+function Embed(props) {
+    return (0, element_js_1.createElement)('Embed', props);
+}
+function Author(props) {
+    return (0, element_js_1.createElement)('Author', props);
+}
+function Title(props) {
+    return (0, element_js_1.createElement)('Title', props);
+}
+function Description(props) {
+    return (0, element_js_1.createElement)('Description', props);
+}
+function Footer(props) {
+    return (0, element_js_1.createElement)('Footer', props);
+}
+function Field(props) {
+    return (0, element_js_1.createElement)('Field', props);
+}
+function Fields(props) {
+    return (0, element_js_1.createElement)('Fields', props);
+}
+function FieldText(props) {
+    return (0, element_js_1.createElement)('FieldText', props);
+}
+function Image(props) {
+    return (0, element_js_1.createElement)('Image', props);
+}
+function Timestamp(props) {
+    return (0, element_js_1.createElement)('Timestamp', props);
+}
+function Color(props) {
+    return (0, element_js_1.createElement)('Color', props);
 }
 //# sourceMappingURL=components.js.map
