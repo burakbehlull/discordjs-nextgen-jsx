@@ -4,6 +4,16 @@ import { isJSXElement } from './element.js';
 
 const COMPONENTS_V2_FLAG = 1 << 15;
 type SerializedComponent = Record<string, unknown>;
+const EMBED_LIMITS = {
+  title: 256,
+  description: 4096,
+  footerText: 2048,
+  authorName: 256,
+  fieldName: 256,
+  fieldValue: 1024,
+  fields: 25,
+  totalCharacters: 6000,
+} as const;
 
 function normalizeChildren(input: JSXChild): JSXChild[] {
   if (Array.isArray(input)) {
@@ -482,6 +492,68 @@ function serializeEmbed(element: JSXElement): Record<string, unknown> {
   );
 }
 
+function assertEmbedText(value: unknown, label: string, maxLength: number): void {
+  if (value === undefined) return;
+  if (typeof value !== 'string') {
+    throw new Error(`Embed ${label} string olmalidir.`);
+  }
+  if (value.length === 0) {
+    throw new Error(`Embed ${label} bos birakilamaz.`);
+  }
+  if (value.length > maxLength) {
+    throw new Error(`Embed ${label} en fazla ${maxLength} karakter olabilir.`);
+  }
+}
+
+function validateEmbed(embed: Record<string, unknown>, index: number): void {
+  const labelPrefix = `#${index + 1}`;
+  assertEmbedText(embed.title, `${labelPrefix} title`, EMBED_LIMITS.title);
+  assertEmbedText(embed.description, `${labelPrefix} description`, EMBED_LIMITS.description);
+
+  const author = embed.author as Record<string, unknown> | undefined;
+  if (author) {
+    assertEmbedText(author.name, `${labelPrefix} author.name`, EMBED_LIMITS.authorName);
+  }
+
+  const footer = embed.footer as Record<string, unknown> | undefined;
+  if (footer) {
+    assertEmbedText(footer.text, `${labelPrefix} footer.text`, EMBED_LIMITS.footerText);
+  }
+
+  const fields = embed.fields as Record<string, unknown>[] | undefined;
+  if (fields) {
+    if (fields.length > EMBED_LIMITS.fields) {
+      throw new Error(`Embed ${labelPrefix} en fazla ${EMBED_LIMITS.fields} field icerebilir.`);
+    }
+
+    for (let fieldIndex = 0; fieldIndex < fields.length; fieldIndex += 1) {
+      const field = fields[fieldIndex];
+      const fieldPrefix = `${labelPrefix} fields[${fieldIndex}]`;
+      assertEmbedText(field.name, `${fieldPrefix}.name`, EMBED_LIMITS.fieldName);
+      assertEmbedText(field.value, `${fieldPrefix}.value`, EMBED_LIMITS.fieldValue);
+    }
+  }
+
+  const totalCharacters =
+    (typeof embed.title === 'string' ? embed.title.length : 0) +
+    (typeof embed.description === 'string' ? embed.description.length : 0) +
+    (typeof author?.name === 'string' ? author.name.length : 0) +
+    (typeof footer?.text === 'string' ? footer.text.length : 0) +
+    (fields?.reduce((sum, field) => {
+      const nameLength = typeof field.name === 'string' ? field.name.length : 0;
+      const valueLength = typeof field.value === 'string' ? field.value.length : 0;
+      return sum + nameLength + valueLength;
+    }, 0) ?? 0);
+
+  if (totalCharacters > EMBED_LIMITS.totalCharacters) {
+    throw new Error(`Embed ${labelPrefix} toplamda en fazla ${EMBED_LIMITS.totalCharacters} karakter olabilir.`);
+  }
+
+  if (Object.keys(embed).length === 0) {
+    throw new Error(`Embed ${labelPrefix} bos olamaz.`);
+  }
+}
+
 export function serializeEmbedsPayload(input: unknown): unknown {
   const embeds: Record<string, unknown>[] = [];
 
@@ -507,6 +579,8 @@ export function serializeEmbedsPayload(input: unknown): unknown {
 
     embeds.push(serializeEmbed(child));
   }
+
+  embeds.forEach((embed, index) => validateEmbed(embed, index));
 
   return embeds;
 }
@@ -740,6 +814,12 @@ export function transformMessageLikeOptions(options: unknown, app?: App): unknow
     nextOptions.components = serialized.components;
 
     if (serialized.usesV2) {
+      if (nextOptions.embeds !== undefined) {
+        throw new Error('Components v2 ile birlikte embeds kullanilamaz. Embed yerine Container, Section ve TextDisplay gibi v2 bilesenlerini kullanin.');
+      }
+      if (nextOptions.poll !== undefined) {
+        throw new Error('Components v2 ile birlikte poll kullanilamaz.');
+      }
       nextOptions.flags = Number(nextOptions.flags ?? 0) | COMPONENTS_V2_FLAG;
       if (typeof nextOptions.content === 'string' && nextOptions.content.length > 0) {
         nextOptions.components = [
