@@ -487,7 +487,7 @@ export function serializeEmbedsPayload(input: unknown): unknown {
 
   for (const child of normalizeChildren(input as JSXChild)) {
     if (!isJSXElement(child)) {
-      if (child && typeof child === 'object') {
+      if (child && typeof child === 'object' && !Array.isArray(child)) {
         embeds.push(child as Record<string, unknown>);
       }
       continue;

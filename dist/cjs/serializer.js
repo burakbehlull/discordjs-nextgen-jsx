@@ -339,12 +339,11 @@ function applyEmbedChild(embed, child) {
     }
     const childProps = child.props;
     switch (child.type) {
-        case 'Color':
-            {
-                const explicitColor = resolveEmbedColor(childProps.value ?? textFromChildren(childProps.children));
-                embed.color = explicitColor ?? (childProps.random ? randomEmbedColor() : embed.color);
-            }
+        case 'Color': {
+            const explicitColor = resolveEmbedColor(childProps.value ?? textFromChildren(childProps.children));
+            embed.color = explicitColor ?? (childProps.random ? randomEmbedColor() : embed.color);
             break;
+        }
         case 'Author':
             embed.author = {
                 name: textPropOrChildren(childProps, 'name'),
@@ -418,7 +417,7 @@ function serializeEmbedsPayload(input) {
     const embeds = [];
     for (const child of normalizeChildren(input)) {
         if (!(0, element_js_1.isJSXElement)(child)) {
-            if (child && typeof child === 'object') {
+            if (child && typeof child === 'object' && !Array.isArray(child)) {
                 embeds.push(child);
             }
             continue;

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Fragment = exports.Title = exports.Thumbnail = exports.Timestamp = exports.TextDisplay = exports.StringSelectMenuOption = exports.StringSelectMenu = exports.ShortInput = exports.Separator = exports.Section = exports.PollQuestion = exports.PollAnswer = exports.Poll = exports.ParagraphInput = exports.Modal = exports.MediaGalleryItem = exports.MediaGallery = exports.Label = exports.Image = exports.Footer = exports.Fields = exports.FieldText = exports.Field = exports.File = exports.Embed = exports.Description = exports.Container = exports.Color = exports.Button = exports.Author = exports.ActionRow = exports.JSXPlugin = void 0;
+exports.Fragment = exports.Title = exports.Thumbnail = exports.TextDisplay = exports.Timestamp = exports.StringSelectMenuOption = exports.StringSelectMenu = exports.ShortInput = exports.Separator = exports.Section = exports.PollQuestion = exports.PollAnswer = exports.Poll = exports.ParagraphInput = exports.Modal = exports.MediaGalleryItem = exports.MediaGallery = exports.Label = exports.Image = exports.Footer = exports.File = exports.Fields = exports.FieldText = exports.Field = exports.Embed = exports.Description = exports.Container = exports.Color = exports.Button = exports.Author = exports.ActionRow = exports.JSXPlugin = void 0;
 var JSXPlugin_js_1 = require("./plugin/JSXPlugin.js");
 Object.defineProperty(exports, "JSXPlugin", { enumerable: true, get: function () { return JSXPlugin_js_1.JSXPlugin; } });
 var components_js_1 = require("./components.js");
@@ -30,8 +30,8 @@ Object.defineProperty(exports, "Separator", { enumerable: true, get: function ()
 Object.defineProperty(exports, "ShortInput", { enumerable: true, get: function () { return components_js_1.ShortInput; } });
 Object.defineProperty(exports, "StringSelectMenu", { enumerable: true, get: function () { return components_js_1.StringSelectMenu; } });
 Object.defineProperty(exports, "StringSelectMenuOption", { enumerable: true, get: function () { return components_js_1.StringSelectMenuOption; } });
-Object.defineProperty(exports, "TextDisplay", { enumerable: true, get: function () { return components_js_1.TextDisplay; } });
 Object.defineProperty(exports, "Timestamp", { enumerable: true, get: function () { return components_js_1.Timestamp; } });
+Object.defineProperty(exports, "TextDisplay", { enumerable: true, get: function () { return components_js_1.TextDisplay; } });
 Object.defineProperty(exports, "Thumbnail", { enumerable: true, get: function () { return components_js_1.Thumbnail; } });
 Object.defineProperty(exports, "Title", { enumerable: true, get: function () { return components_js_1.Title; } });
 var jsx_runtime_js_1 = require("./jsx-runtime.js");
