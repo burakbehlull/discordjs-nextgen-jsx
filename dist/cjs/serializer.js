@@ -462,8 +462,8 @@ function validateEmbed(embed, index) {
     }
     const totalCharacters = (typeof embed.title === 'string' ? embed.title.length : 0) +
         (typeof embed.description === 'string' ? embed.description.length : 0) +
-        (typeof (author?.name) === 'string' ? author.name.length : 0) +
-        (typeof (footer?.text) === 'string' ? footer.text.length : 0) +
+        (typeof author?.name === 'string' ? author.name.length : 0) +
+        (typeof footer?.text === 'string' ? footer.text.length : 0) +
         (fields?.reduce((sum, field) => {
             const nameLength = typeof field.name === 'string' ? field.name.length : 0;
             const valueLength = typeof field.value === 'string' ? field.value.length : 0;

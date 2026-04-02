@@ -2,7 +2,7 @@
   "name": "discordjs-nextgen-jsx",
   "version": "1.0.2",
   "description": "Native JSX runtime and plugin for discordjs-nextgen",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "homepage": "https://discordjs-nextgen.vercel.app/docs/plugins/jsx",
   "repository": {
     "type": "git",
